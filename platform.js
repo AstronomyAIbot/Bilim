@@ -167,7 +167,7 @@ async function xlsx(filename, sheets) {
 }
 const csv = rows => rows.map(r => r.map(c => { const s = String(c ?? ''); return /[",;\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }).join(';')).join('\n');
 async function offlineHTML() {
-  const files = ['data.js', 'quiz.js', 'lab.js', 'games.js', 'gen.js', 'platform.js', 'teacher.js', 'app.js'];
+  const files = ['data.js', 'quiz.js', 'lab.js', 'games.js', 'gen.js', 'platform.js', 'demo.js', 'teacher.js', 'app.js'];
   let html = await (await fetch('index.html')).text();
   for (const f of files) { const js = await (await fetch(f)).text(); html = html.replace(`<script src="${f}"></script>`, () => '<script>' + js.replace(/<\/script/gi, '<\\/script') + '</script>'); }
   const imgs = [...new Set(html.match(/img\/[a-z0-9-]+\.jpg/g) || [])];
